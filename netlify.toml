@@ -28,6 +28,11 @@
   to = "/#ueber-mich"
   status = 301
 
+[[redirects]]
+  from = "/ratgeber"
+  to = "/ratgeber.html"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

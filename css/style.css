@@ -391,3 +391,27 @@ input:disabled { background: var(--c-bg-alt); color: var(--c-ink-soft); }
   .hero { min-height: 0; color: var(--c-ink); }
   .hero-img, .hero-overlay { display: none; }
 }
+
+/* ---------- Ergänzungen Dez 2026 ---------- */
+.no-hidden-costs { max-width: 40rem; margin: -1.4rem auto 2.5rem; color: var(--c-ink-soft); }
+.no-hidden-costs strong { color: var(--c-accent-dark); }
+.about-media { position: relative; }
+.about-extra { position: absolute; right: -12%; bottom: -14%; width: 58%; margin: 0; }
+.about-extra img { aspect-ratio: 3 / 2; border: 6px solid var(--c-bg-alt); border-radius: var(--radius); }
+.about-extra figcaption { font-size: .85rem; color: var(--c-ink-soft); margin-top: .5rem; line-height: 1.4; }
+@media (max-width: 860px) {
+  .about-extra { position: static; width: 80%; margin: -3rem 0 0 auto; }
+}
+/* Ratgeber */
+.article h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: .6rem; }
+.article .lead { margin-bottom: 2.5rem; }
+.article h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin-top: 2.8rem; }
+.article h2 .tip-no { color: var(--c-accent); font-family: var(--f-sans); font-size: .9rem; letter-spacing: .1em; display: block; margin-bottom: .2rem; }
+.article figure { margin: 2.5rem 0; }
+.article figure img { width: 100%; border-radius: var(--radius); }
+.article figcaption { font-size: .9rem; color: var(--c-ink-soft); margin-top: .5rem; }
+.article .checklist { padding-left: 1.2rem; }
+.article .checklist li { margin-bottom: .4rem; }
+.cta-box { background: var(--c-bg-alt); border-radius: var(--radius); padding: clamp(1.8rem, 4vw, 3rem); margin: 3.5rem 0 1rem; text-align: center; }
+.cta-box h2 { margin-top: 0; }
+.cta-box .btn { margin-top: 1rem; }
