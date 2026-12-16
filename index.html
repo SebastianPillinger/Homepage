@@ -1,1371 +1,554 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-AT">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sebastian Pillinger – Fotografie für Hochzeiten, Events und Unternehmen in Graz. Jetzt anfragen!">
-  <meta name="keywords" content="Fotograf, Hochzeitsfotografie, Eventfotografie, Graz, Sebastian Pillinger">
-  <meta property="og:title" content="Sebastian Pillinger – Fotografie">
-  <meta property="og:description" content="Fotografie für Hochzeiten, Events und Unternehmen in Graz. Jetzt anfragen!">
-  <meta property="og:image" content="https://www.deinewebsite.de/bilder/header.jpg">
-  <meta property="og:url" content="https://www.deinewebsite.de">
-  <title>Sebastian Pillinger – Fotografie</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <style>
-    /* CSS-Variablen */
-    :root {
-      --accent1-color: hsl(36, 98%, 79%);
-      --accent2-color: hsl(36, 45%, 40%);
-      --dark-color: hsl(0, 0%, 17%);
-      --background0-color: hsl(0, 0%, 10%);
-      --background1-color: hsl(0, 0%, 12%);
-      --text-color: hsl(0, 0%, 98%);
-      --light: hsl(0, 0%, 98%);
-      --overlay: linear-gradient(to bottom left, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%
-  );
-      --transition-timing: cubic-bezier(0.22, 0.61, 0.36, 1);
-    }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    /* Globaler Reset & Box-Sizing */
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0;
-      width: 100%; max-width: 100%;
-      overflow-x: hidden;
-      font-family: 'Playfair Display', serif;
-      color: var(--text-color);
-      background-color: var(--background0-color);
-      line-height: 1.6;
-    }
+  <!-- ============================================================
+       SEO: Titel (max. ~60 Zeichen) und Beschreibung (max. ~155 Zeichen).
+       Wenn du den Text änderst, Ortsnamen drinlassen – danach suchen Paare.
+       ============================================================ -->
+  <title>Hochzeitsfotograf Oberösterreich &amp; Steiermark | Sebastian Pillinger</title>
+  <meta name="description" content="Ungestellte Hochzeitsreportagen in Oberösterreich, Graz und der Steiermark. Echte Momente statt Posing. Pakete ab 790 €. Jetzt Wunschtermin prüfen.">
+  <meta name="author" content="Sebastian Pillinger">
+  <meta name="theme-color" content="#2b2622">
 
-    /* Custom Font */
-    @font-face {
-      font-family: 'Anurati';
-      src: url('fonts/anurati.ttf') format('truetype');
-    }
+  <!-- ANPASSEN: endgültige Adresse deiner Seite (mit https://, ohne Slash am Ende) -->
+  <link rel="canonical" href="https://www.sebastian-pillinger.at/">
 
-    /* Scroll-Animation – sanftes Hereinfliegen */
-    .scroll-animation {
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 0.6s ease-out;
-    }
-    .animate { opacity: 1; transform: translateY(0); }
+  <!-- OpenGraph: so sieht der Link in WhatsApp, Facebook & Co. aus.
+       BILD: images/og-image.jpg durch ein eigenes Bild 1200×630 ersetzen. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:site_name" content="Sebastian Pillinger Fotografie">
+  <meta property="og:title" content="Hochzeitsfotograf Oberösterreich &amp; Steiermark | Sebastian Pillinger">
+  <meta property="og:description" content="Ungestellte Hochzeitsreportagen – echte Momente statt Posing. Noch Termine 2027 &amp; 2028 frei.">
+  <meta property="og:url" content="https://www.sebastian-pillinger.at/">
+  <meta property="og:image" content="https://www.sebastian-pillinger.at/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
-    /* Navigation */
-    nav {
-	  position: fixed;
-	  top: 0;
-	  width: 100%;
-	  background: rgba(44,44,44,0.9);
-	  display: flex;                  /* Flex aktivieren */
-	  justify-content: space-between; /* Logo links, Links rechts */
-	  align-items: center;            /* vertikal zentriert */
-	  z-index: 1000;
-	}
-    nav a {
-      margin: 0 0 0 20px;
-      color: white;
-      text-decoration: none;
-      font-size: 1.6em;
-      transition: color 0.3s ease;
-    }
-    
-	.nav-links {
-	  list-style: none;
-	  margin-left: auto;        /* schiebt alle Links nach ganz rechts */
-	  display: flex;
-	  margin-right: 30px;
-	}
-	.nav-links a {
-	  margin-left: 20px;        /* Abstand zwischen den Links */
-	  color: white;
-	  text-decoration: none;
-	  font-size: 1.6em;
-	  transition: color 0.3s ease;
-	}
-	.nav-links a:hover {
-	  color: var(--accent1-color);
-	}
-	
-	nav a.active-nav-link {
-    color: var(--accent1-color);
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="images/hero.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Strukturierte Daten für Google (lokales Unternehmen). Daten aus deinem Impressum. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Sebastian Pillinger Fotografie",
+    "description": "Hochzeitsfotografie und Hochzeitsreportagen in Oberösterreich und der Steiermark",
+    "url": "https://www.sebastian-pillinger.at/",
+    "image": "https://www.sebastian-pillinger.at/images/og-image.jpg",
+    "telephone": "+43 677 62026186",
+    "email": "foto@sebastian-pillinger.at",
+    "priceRange": "€€",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Hauptstraße 26",
+      "postalCode": "4563",
+      "addressLocality": "Micheldorf in Oberösterreich",
+      "addressCountry": "AT"
+    },
+    "areaServed": ["Oberösterreich", "Steiermark", "Graz", "Linz", "Salzburg", "Österreich"]
   }
-  
-  .nav-links a {
-	  font-family: 'Roboto', sans-serif;       /* moderne, serifenfreie Schrift */
-	  font-size: clamp(0.9rem, 1.5vw, 1.1rem);  /* kleiner und leicht responsiv */
-	  margin-left: 20px;
-	  color: white;
-	  text-decoration: none;
-	  transition: color 0.3s ease;
-	}
-  
-	/* Logo-Styling */
-	.logo {
-	  display: flex;
-	  flex-direction: column;         /* Namen untereinander */
-	  align-items: flex-start;
-	  line-height: 0.8;                 /* kompakter Zeilenabstand */
-	  text-decoration: none;
-	}
-	
-	.logo-line {
-	  font-family: 'Anurati', 'Playfair Display', serif;
-	  color: var(--light);
-	  margin: 0;
-	}
-
-	/* Größe anpassen */
-	.logo-first {
-	  font-family: 'Anurati', serif;
-	  font-size: clamp(0.75rem, 1.5vw, 2.25rem);
-	}
-
-	.logo-last {
-	  font-family: 'Anurati', serif;
-	  font-size: clamp(0.84375rem, 1.125vw, 1.5rem);
-	  align-self: center;         /* zentriert nur dieses Element */
-	  color: var(--accent1-color);
-	  margin-top: -0.1em;
-	}
-	
-	nav a[href^="#"] {
-	  cursor: pointer;
-	}
-	
-	/* Grund‑Styles für Burger (sichtbar ab Mobile) */
-	.burger {
-	  display: none;
-	  background: none;
-	  border: none;
-	  flex-direction: column;
-	  gap: 4px;
-	  cursor: pointer;
-	}
-	.burger-line {
-	  width: 24px;
-	  height: 2px;
-	  background: #fff;
-	}
-
-	/* Mobile‑Styles */
-	@media (max-width: 768px) {
-	  .nav-links {
-		display: none;           /* ausblenden */
-		position: absolute;
-		top: 100%;
-		right: 0;
-		background: rgba(0,0,0,0.9);
-		flex-direction: column;
-		width: 200px;
-	  }
-	  .nav-links.open {
-		display: flex;           /* einblenden, wenn .open */
-	  }
-	  .burger {
-		display: flex;           /* nur auf Mobile sichtbar */
-	  }
-	}
-
-    /* Sections */
-    section {
-      max-width: 1200px;
-      margin: auto;
-      padding: 80px 20px;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-    /* Für Mobile: #services & #testimonials auf volle Breite */
-    @media (max-width: 768px) {
-      #services, #testimonials { max-width: 100%; padding: 0; }
-    }
-
-    /* Hero Section */
-	.hero {
-	  height: 100vh;
-	  background-image: var(--overlay), url('bilder/header.jpg');
-	  background-position: center;
-	  background-size: cover;
-	  background-repeat: no-repeat;
-	  
-	  display: flex;
-	  align-items: center;          /* vertikal zentriert */
-	  justify-content: flex-start;  /* linksbündig */
-	  padding-left: 5%;
-	}
-
-	/* Hero‑Content */
-	.hero-content {
-	  max-width: 500px;
-	  padding: 0 1rem;
-	  text-align: left;
-	}
-	
-	.hero-content p {
-      font-size: clamp(1rem, 2.5vw, 1.25rem);
-      font-weight: 300; margin-bottom: 2rem;
-      line-height: 1.5; color: #ececec;
-    }
-
-	/* H1 mit vertikalem Strich */
-	.name-title {
-	  font-family: 'Poppins', sans-serif;
-	  font-size: clamp(2rem, 6vw, 4rem);
-	  font-weight: 600;
-	  line-height: 1.2;
-	  margin-bottom: 1rem;
-	  border-left: 5px solid var(--accent1-color);
-	  padding-left: 1rem;
-	  text-shadow: none;
-	}
-
-	/* Zeilen im H1 enger zusammen */
-	.name-title .first-name {
-	  display: block;
-	  /* wer möchte, kann hier margin-top für feine Überlappung nutzen */
-	  /* margin-top: -0.2rem; */
-	}
-
-	/* Subtitle */
-	.name-subtitle {
-	  font-family: 'Poppins', sans-serif;
-	  font-size: 2rem
-	  font-weight: 300;
-	  margin: 1rem 0;
-	  color: #ececec;
-	}
-
-	/* Überschriften unterhalb des Hero */
-	h2 {
-	  font-size: 2em;
-	  color: var(--text-color);
-	  margin-bottom: 40px;
-	}
-
-    /* Portfolio Gallery */
-    .portfolio-section {
-      background: var(--background1-color);
-      padding: 40px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
-      gap: 40px;
-    }
-    .image-container {
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .image-container img {
-      width: 100%; height: auto;
-      transition: transform 0.7s ease, filter 0.7s ease;
-    }
-    .image-container:hover img { transform: scale(1.1); filter: brightness(0.3); }
-    .overlay-text {
-      font-family: 'Anurati', 'Playfair Display', sans-serif;
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%,-50%);
-      color: white;
-      font-size: 2em;
-      opacity: 0;
-      transition: opacity 0.9s ease;
-      pointer-events: none;
-    }
-    @media (max-width:768px) {
-      .image-container img { filter: brightness(0.7); }
-      .overlay-text { opacity: 1; }
-    }
-    @media (min-width:769px) {
-      .image-container:hover .overlay-text { opacity: 1; }
-    }
-
-    /* Lightbox */
-    .lightbox {
-      display: none;
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(0,0,0,0.95);
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-      touch-action: none;
-      opacity: 0;
-      transition: opacity 0.7s ease;
-    }
-    .lightbox.active { display: flex; opacity: 1; }
-    .slider-container {
-      display: flex;
-      width: 100%;
-      will-change: transform;
-      pointer-events: none;
-    }
-    .slider-item {
-      flex: 0 0 100%;
-      min-width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      pointer-events: auto;
-    }
-    .slider-item img {
-      max-width: 90%;
-      max-height: 90vh;
-      object-fit: contain;
-      transition: none !important;
-      cursor: default;
-    }
-    .lightbox-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 5em;
-      cursor: pointer;
-      user-select: none;
-      padding: 10px 20px;
-      z-index: 1001;
-      transition: opacity 0.2s;
-      pointer-events: auto;
-    }
-    .lightbox-arrow:hover { opacity: 0.8; }
-    .lightbox-arrow.left { left: 20px; }
-    .lightbox-arrow.right { right: 20px; }
-    @media (max-width:768px) { .lightbox-arrow { font-size: 3em; padding: 5px 10px; } }
-    /* Schließen-Button – noch größer */
-    .lightbox-close {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      font-size: 7em;  /* Erhöht auf 7em */
-      color: white;
-      cursor: pointer;
-      z-index: 1001;
-      display: block;
-    }
-
-    /* Highlight Section */
-    .highlight-section {
-      position: relative;
-      margin: 100px 0;
-      padding: 20px;
-      background: transparent;
-    }
-    .highlight-container {
-      position: relative;
-      max-width: 1400px;
-      margin: 0 auto;
-      overflow: hidden;
-      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
-      transition: transform 0.8s var(--transition-timing);
-    }
-    .highlight-container:hover { transform: scale(1.02); }
-    .highlight-image {
-      width: 100%;
-      height: 80vh;
-      object-fit: cover;
-      filter: grayscale(20%) contrast(110%);
-      transition: filter 0.8s ease;
-    }
-    .highlight-container:hover .highlight-image { filter: grayscale(0%) contrast(120%) brightness(70%); }
-    .highlight-content {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%,-50%);
-      text-align: center;
-      width: 100%;
-      padding: 20px;
-      color: var(--light);
-      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-    }
-    .highlight-content h3 {
-      font-size: clamp(2rem,4vw,3.5rem);
-      margin: 0;
-      line-height: 1.1;
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 0.8s var(--transition-timing);
-    }
-    .highlight-subline,
-    .highlight-meta {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.8s var(--transition-timing);
-    }
-    .highlight-container:hover .highlight-content h3,
-    .highlight-container:hover .highlight-subline,
-    .highlight-container:hover .highlight-meta {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .highlight-container.touch-active .highlight-image {
-      filter: brightness(0.7) contrast(1.2) !important;
-    }
-
-    /* Über mich */
-    .about-container {
-      display: flex;
-      align-items: center;
-      gap: 40px;
-      text-align: left;
-      background-color: var(--background1-color);
-      padding: 40px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-    .about-text {
-      max-width: 600px;
-      font-size: 1.4rem;
-      text-align: justify;
-    }
-    @media (max-width:768px) { .about-text { font-size: 1.2rem; } }
-    @media (max-width:768px) {
-      .about-container { flex-direction: column; text-align: center; }
-    }
-    .about-image img {
-      width: 300px;
-      height: auto; /* Originalverhältnis */
-      transition: transform 0.5s ease, box-shadow 0.6s ease;
-    }
-    .about-image img:hover {
-      transform: scale(1.1);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.8);
-    } 
-
-	.cta-button {
-      display: inline-block;
-      background-color: var(--accent1-color);
-      color: #333; padding: 0.75rem 1.75rem;
-	  font-size: 1.2rem;
-	  text-decoration: none;
-      border: none; border-radius: 50px;
-      font-weight: 500;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-      cursor: pointer;
-      transition: transform 0.3s, background-color 0.3s;
-    }
-    .cta-button:hover {
-      transform: translateY(-3px) scale(1.02);
-      background-color: #e0b845;
-    }
-
-    /* SERVICES SLIDER */
-    .services-slider-wrapper {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-    }
-    @media (min-width:769px) {
-      .services-container {
-        display: grid;
-        grid-template-columns: repeat(3,1fr);
-        gap: 30px;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 20px;
-      }
-    }
-    @media (max-width:768px) {
-      .services-container {
-        display: flex;
-        overflow: hidden;
-        scroll-snap-type: x mandatory;
-        flex-wrap: nowrap;
-        transition: transform 0.3s ease;
-        width: max-content;
-      }
-      .service-card {
-        flex: 0 0 100vw;
-        scroll-snap-align: start;
-      }
-      .services-indicators {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 10px;
-      }
-      .services-indicators .indicator {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.5);
-        cursor: pointer;
-      }
-      .services-indicators .indicator.active {
-        background: rgba(255,255,255,1);
-      }
-    }
-    /* Service-Card – kompakter */
-    .service-card {
-      background: var(--background1-color);
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      transition: transform 0.5s var(--transition-timing), box-shadow 0.5s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .service-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-    }
-    .service-image {
-      height: 200px; /* Reduzierte Bildhöhe */
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .service-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.8s ease;
-    }
-    .service-card:hover .service-image img { transform: scale(1.05); }
-    .service-content {
-      padding: 20px; /* Reduzierter Padding */
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .service-content h3 {
-      font-size: 1.8rem;
-      margin-bottom: 10px;
-      color: var(--accent1-color);
-      position: relative;
-      padding-bottom: 5px;
-    }
-    .service-content h3::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 50px;
-      height: 2px;
-      background: var(--accent1-color);
-    }
-    .service-content p {
-      font-size: 1.1rem;
-      line-height: 1.6;
-      margin-bottom: 10px;
-      color: var(--text-color);
-    }
-    .service-features {
-      margin: 10px 0;
-      padding: 0;
-      list-style: none;
-      flex-grow: 1;
-    }
-    .service-features li {
-      padding: 4px 0;
-      font-size: 1rem;
-      position: relative;
-      padding-left: 25px;
-      color: var(--text-color);
-    }
-    .service-features li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: var(--accent1-color);
-      font-weight: bold;
-    }
-    .service-price {
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: var(--accent1-color);
-      margin: 10px 0;
-      text-align: right;
-    }
-    .service-button {
-      text-align: center;
-      padding: 10px 20px;
-      background: var(--accent1-color);
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      transition: all 0.3s ease;
-      margin-top: auto;
-    }
-    .service-button:hover {
-      background: var(--accent2-color);
-      transform: translateY(-3px);
-      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    }
-
-    /* TESTIMONIALS SLIDER – gleiche Struktur wie Services */
-    .testimonials-slider-wrapper {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-    }
-    @media (min-width:769px) {
-      .testimonials-container {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(350px,1fr));
-        gap: 30px;
-        max-width: 1200px;
-        margin: auto;
-        padding: 20px;
-      }
-    }
-    @media (max-width:768px) {
-      .testimonials-container {
-        display: flex;
-        overflow: hidden;
-        scroll-snap-type: x mandatory;
-        flex-wrap: nowrap;
-        transition: transform 0.3s ease;
-        width: max-content;
-      }
-      .testimonial-card {
-        flex: 0 0 100vw;
-        scroll-snap-align: start;
-      }
-      .testimonials-indicators {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 10px;
-      }
-      .testimonials-indicators .indicator {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.5);
-        cursor: pointer;
-      }
-      .testimonials-indicators .indicator.active {
-        background: rgba(255,255,255,1);
-      }
-    }
-    /* Testimonial-Card Styles */
-    .testimonial-card {
-      background: var(--background1-color);
-      overflow: hidden;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-      transition: transform 0.5s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .testimonial-card:hover { transform: translateY(-5px); }
-    .testimonial-image {
-      position: relative;
-      height: 220px;
-      overflow: hidden;
-    }
-    .testimonial-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(0.9);
-      transition: transform 0.8s ease, filter 0.5s ease;
-    }
-    .testimonial-card:hover .testimonial-image img {
-      transform: scale(1.05);
-      filter: brightness(1);
-    }
-    .client-info {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--overlay);
-      padding: 15px;
-      color: white;
-    }
-    .client-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
-    .client-event { font-size: 0.9rem; opacity: 0.8; }
-    .testimonial-content {
-      padding: 25px;
-      flex-grow: 1;
-      position: relative;
-    }
-    .quote-icon {
-      position: absolute;
-      top: 10px;
-      left: 25px;
-      font-size: 4rem;
-      line-height: 1;
-      color: var(--accent1-color);
-      opacity: 0.2;
-      font-family: 'Playfair Display', serif;
-    }
-    blockquote {
-      margin: 20px 0 0 0;
-      font-style: italic;
-      font-size: 1.1rem;
-      line-height: 1.6;
-      color: var(--text-color);
-      position: relative;
-      z-index: 1;
-    }
-    .rating {
-      color: var(--accent1-color);
-      font-size: 1.3rem;
-      margin-top: 20px;
-      letter-spacing: 3px;
-    }
-
-    /* Kontakt Section – stilvoll und schlicht */
-    #contact {
-      background-color: var(--background1-color);
-      color: white;
-      padding: 80px 20px;
-      margin-top: 80px;
-      border-top: 3px solid var(--accent1-color);
-      text-align: center;
-    }
-    #contact h2 { color: white; }
-    #contact p { font-size: 1.6em; margin: 10px 0; }
-    /* Kontaktlinks (E-Mail und Telefon) farblich hervorheben */
-    #contact .contact-link {
-      color: var(--accent1-color);
-      font-weight: bold;
-      cursor: pointer;
-      transition: color 0.3s ease;
-    }
-    #contact .contact-link:hover { color: var(--accent2-color); }
-    /* Instagram-Link als Bild */
-    #contact p a.instagram {
-      display: inline-block;
-      text-decoration: none;
-    }
-    #contact p a.instagram img {
-      max-height: 1.5em;
-      vertical-align: middle;
-    }
-    @media (max-width:768px) {
-      #contact p { font-size: 1.2em; }
-      #contact p:last-child a { font-size: 1em; }
-    }
-
-    /* Footer */
-    footer {
-      background: var(--dark-color);
-      color: white;
-      text-align: center;
-      padding: 30px;
-      margin-top: 80px;
-      font-size: 1.2em;
-    }
-    footer a {
-      color: var(--accent1-color);
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-    footer a:hover { color: var(--accent2-color); }
-  </style>
+  </script>
 </head>
+
 <body>
-  <!-- Hauptnavigation -->
-  <nav aria-label="Hauptnavigation" id="main-nav" class="navbar">
-    <!-- Logo als Link zum Hero -->
-    <a href="#hero" class="logo">
-      <span class="logo-line logo-first">Sebastian</span>
-      <span class="logo-line logo-last">Pillinger</span>
-    </a>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-    <!-- Burger‑Button (nur auf Mobile sichtbar) -->
-    <button class="burger" aria-label="Menü öffnen">
-      <span class="burger-line"></span>
-      <span class="burger-line"></span>
-      <span class="burger-line"></span>
-    </button>
+  <!-- ============================== HEADER ============================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Sebastian Pillinger Fotografie, zum Seitenanfang">
+        <span class="logo-name">Sebastian Pillinger</span>
+        <span class="logo-sub">Hochzeitsfotografie</span>
+      </a>
 
-    <!-- Desktop‑Navigation -->
-    <ul class="nav-links">
-      <li><a href="#portfolio">Portfolio</a></li>
-      <li><a href="#about">Über mich</a></li>
-      <li><a href="#services">Leistungen</a></li>
-      <li><a href="#testimonials">Kundenfeedback</a></li>
-      <li><a href="#contact">Kontakt</a></li>
-    </ul>
-  </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Menü öffnen</span>
+      </button>
 
-  <!-- Hero Section -->
-  <header id="hero" class="hero">
-    <div class="hero-content">
-      <h1 class="name-title">
-        <span class="first-name">Momente, die</span>
-        <span class="first-name">für immer</span>
-		<span class="first-name">bleiben</span>
-      </h1>
-      <p class="name-subtitle">Willkommen bei Sebastian Pillinger Photography – professionelle und authentische Aufnahmen.</p>
-      <a href="#portfolio" class="cta-button" aria-label="Kontaktiere mich">Galerie entdecken</a>
+      <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="#bilder">Bilder</a></li>
+          <li><a href="#ueber-mich">Über mich</a></li>
+          <li><a href="#ablauf">Ablauf</a></li>
+          <li><a href="#pakete">Pakete</a></li>
+          <li><a href="#fragen">Fragen</a></li>
+          <li><a class="btn btn-small" href="#anfrage">Termin prüfen</a></li>
+        </ul>
+      </nav>
     </div>
-    <div class="scroll-indicator"></div>
   </header>
 
-  <!-- Portfolio -->
-  <section id="portfolio" class="scroll-animation">
-    <h2>Augenblicke, die bleiben</h2>
-    <div class="portfolio-section" id="portfolio-gallery">
-      <!-- Dynamisch geladene Bilder -->
-    </div>
-  </section>
+  <main id="main">
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox">
-    <div class="slider-container" id="slider-container"></div>
-    <span class="lightbox-arrow left" aria-label="Vorheriges Bild">&#10094;</span>
-    <span class="lightbox-arrow right" aria-label="Nächstes Bild">&#10095;</span>
-    <span class="lightbox-close" aria-label="Schließen">&times;</span>
-  </div>
-
-  <!-- Highlight Section -->
-  <section class="highlight-section scroll-animation">
-    <div class="highlight-container" id="highlight-container">
-      <img src="bilder/highlight.jpg" alt="Meisterwerk der Eventfotografie" loading="lazy" class="highlight-image">
-      <div class="highlight-content">
-        <h3>Aktuelles Highlight</h3>
-        <p class="highlight-subline">Hochzeit unter Fichten</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Über mich -->
-  <section id="about" class="scroll-animation">
-    <h2>Hey, ich bin</h2>
-    <div class="about-container">
-      <div class="about-text">
-        <p>Sebastian! Ich liebe es, echte Momente einzufangen – die strahlenden Augen einer Braut, das ausgelassene Lachen auf einer Feier oder die besonderen Details eines einzigartigen Tages. Fotografie ist für mich mehr als ein Job – es ist meine Art, Geschichten zu erzählen.</p>
-        <p>Seit über 10 Jahren halte ich mit meiner Kamera Erinnerungen fest, sei es bei Hochzeiten, Events oder spannenden Projekten. Dabei ist mir eines besonders wichtig: Ihr sollt euch wohlfühlen! Denn die schönsten Bilder entstehen, wenn ihr einfach ihr selbst seid. Lass uns gemeinsam Momente schaffen, die bleiben!</p>
-        <a href="#contact" class="cta-button" aria-label="Kontaktiere mich">Jetzt Termin vereinbaren</a>
-      </div>
-      <div class="about-image">
-        <img src="bilder/portrait.jpg" alt="Sebastian Pillinger" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <!-- Leistungen -->
-  <section id="services" class="scroll-animation">
-    <h2>Ich photographiere...</h2>
-    <div class="services-slider-wrapper">
-      <div class="services-container">
-        <!-- Jede Service-Karte erhält ein Datenattribut (data-gallery-index) -->
-        <div class="service-card" data-gallery-index="0">
-          <div class="service-image">
-            <img src="bilder/Hochzeit-001.jpg" alt="Hochzeitsfotografie" loading="lazy">
-          </div>
-          <div class="service-content">
-            <h3>Hochzeiten</h3>
-            <p>Individuelle Begleitung Ihres besonderen Tages – von der Vorbereitung bis zum letzten Tanz. Natürliche, emotionale Aufnahmen, die die Magie des Moments einfangen.</p>
-            <ul class="service-features">
-              <li>Vor-Ort-Besprechung & Planung</li>
-              <li>8-12 Stunden Coverage</li>
-              <li>300+ hochwertige Bilder</li>
-              <li>Professionelle Bearbeitung</li>
-              <li>Online-Galerie & USB-Stick</li>
-            </ul>
-            <a href="#contact" class="service-button">Anfragen</a>
-          </div>
+    <!-- ============================== HERO ==============================
+         BILD: images/hero.jpg ersetzen (Querformat, ca. 1920×1200, max. 300 KB).
+         Tipp: ein emotionaler Moment mit Platz für Text auf der linken Seite. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-img" src="images/hero.jpg" width="1920" height="1008"
+           alt="Brautpaar steht im hohen Gras, im Gegenlicht der Abendsonne"
+           fetchpriority="high">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow">Hochzeitsfotograf · Oberösterreich &amp; Steiermark</p>
+        <h1 id="hero-title">Euer Tag. So, wie er sich <em>angefühlt</em> hat.</h1>
+        <p class="hero-lead">
+          Ungestellte Hochzeitsreportagen für Paare, die lieber feiern als posieren.
+          Von Micheldorf und Graz aus, überall, wo ihr Ja sagt.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#anfrage">Wunschtermin prüfen</a>
+          <a class="btn btn-ghost" href="#bilder">Bilder ansehen</a>
         </div>
-        <div class="service-card" data-gallery-index="1">
-          <div class="service-image">
-            <img src="bilder/Event-001.jpg" alt="Eventfotografie" loading="lazy">
-          </div>
-          <div class="service-content">
-            <h3>Events & Partys</h3>
-            <p>Professionelle Dokumentation Ihrer Veranstaltung mit lebendigen, authentischen Bildern, die Stimmung und Atmosphäre perfekt transportieren.</p>
-            <ul class="service-features">
-              <li>Individuelles Konzept</li>
-              <li>4-8 Stunden Coverage</li>
-              <li>150+ ausgewählte Bilder</li>
-              <li>Schnelle Lieferung</li>
-              <li>Social-Media-Optimierung</li>
-            </ul>
-            <a href="#contact" class="service-button">Anfragen</a>
-          </div>
-        </div>
-        <div class="service-card" data-gallery-index="2">
-          <div class="service-image">
-            <img src="bilder/Sport-001.jpg" alt="Sportfotografie" loading="lazy">
-          </div>
-          <div class="service-content">
-            <h3>Sportveranstaltungen</h3>
-            <p>Dynamische Action-Aufnahmen, die die Energie und Leidenschaft des Sports einfangen. Perfekt für Vereine, Wettkämpfe und individuelle Athleten.</p>
-            <ul class="service-features">
-              <li>Vorab-Besprechung</li>
-              <li>Flexible Zeitpakete</li>
-              <li>Hochgeschwindigkeitsaufnahmen</li>
-              <li>Team- & Einzelporträts</li>
-              <li>Schnittservice für Vereine</li>
-            </ul>
-            <a href="#contact" class="service-button">Anfragen</a>
-          </div>
+        <ul class="hero-trust" aria-label="Auf einen Blick">
+          <li>Antwort binnen 24&nbsp;Stunden</li>
+          <li>Vorschau nach 1&nbsp;Woche</li>
+          <li>Termine 2027 &amp; 2028 frei</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== HALTUNG ============================== -->
+    <section class="section intro" aria-labelledby="intro-title">
+      <div class="container narrow">
+        <h2 id="intro-title" class="section-title">Ich sage nie „Cheese“. Versprochen.</h2>
+        <!-- TEXT: Dein Kernversprechen in 2–3 Sätzen. Sprich das Paar mit „ihr/euch“ an. -->
+        <p class="lead">
+          Ich begleite euren Hochzeitstag ruhig und unauffällig und halte fest, was wirklich passiert:
+          die zittrige Hand beim Ringtausch, Omas Tränen, den Moment, in dem euer Trauzeuge die Rede vergisst.
+          Ihr bekommt keine Pose-Galerie, sondern die Geschichte eures Tages, die ihr in 30 Jahren noch genauso fühlt.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== KAPITEL / STORY ==============================
+         BILDER: images/kapitel-*.jpg ersetzen (Hochformat 1200×1500).
+         Am besten alle vier Bilder von EINER Hochzeit, dann wirkt es wie eine echte Geschichte. -->
+    <section class="section chapters" id="bilder" aria-labelledby="chapters-title">
+      <div class="container">
+        <p class="eyebrow center">Ein Tag in Kapiteln</p>
+        <h2 id="chapters-title" class="section-title center">Vom ersten Kaffee bis zum letzten Tanz</h2>
+
+        <div class="chapter-grid">
+          <figure class="chapter reveal">
+            <img src="images/kapitel-getting-ready.jpg" width="864" height="1080" loading="lazy" decoding="async"
+                 alt="Brautstrauß aus Rosen und Wiesenblumen, daneben der Bräutigam im blauen Anzug">
+            <figcaption><span class="chapter-no">01</span> Getting Ready<small>Nervös, aufgeregt, ehrlich.</small></figcaption>
+          </figure>
+          <figure class="chapter reveal">
+            <img src="images/kapitel-trauung.jpg" width="1080" height="1350" loading="lazy" decoding="async"
+                 alt="Trauzeuge unterschreibt bei der Waldtrauung, das Brautpaar schaut zu">
+            <figcaption><span class="chapter-no">02</span> Das Ja<small>Der Moment, für den alle da sind.</small></figcaption>
+          </figure>
+          <figure class="chapter reveal">
+            <img src="images/kapitel-gratulation.jpg" width="864" height="1080" loading="lazy" decoding="async"
+                 alt="Zwei Freunde umarmen sich lachend nach der Trauung">
+            <figcaption><span class="chapter-no">03</span> Umarmungen<small>Die Menschen, die euch wichtig sind.</small></figcaption>
+          </figure>
+          <figure class="chapter reveal">
+            <img src="images/kapitel-feier.jpg" width="1080" height="1350" loading="lazy" decoding="async"
+                 alt="Die Freunde werfen den Bräutigam in die Luft">
+            <figcaption><span class="chapter-no">04</span> Feiern<small>Bis die Schuhe weh tun.</small></figcaption>
+          </figure>
         </div>
       </div>
-      <div class="services-indicators"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Kundenfeedback (Testimonials) – gleiche Slider-Struktur wie Services -->
-  <section id="testimonials" class="scroll-animation">
-    <h2>Das sagen meine Kunden</h2>
-    <div class="testimonials-slider-wrapper">
-      <div class="testimonials-container">
-        <div class="testimonial-card">
-          <div class="testimonial-image">
-            <img src="bilder/Hochzeit-052.jpg" alt="Anna und Markus" loading="lazy">
-            <div class="client-info">
-              <div class="client-name">Anna & Markus</div>
-              <div class="client-event">Hochzeit in Graz</div>
+    <!-- ============================== GALERIE ==============================
+         BILDER: images/galerie-01.jpg bis galerie-09.jpg ersetzen.
+         Hochformat (1000×1250): 02, 04, 07 · Querformat (1500×1000): die anderen.
+         Wenn du Bilder tauschst: 3 Hochformate + 6 Querformate ergeben ein lückenloses Raster.
+         Für jedes Bild einen kurzen, beschreibenden alt-Text schreiben (wichtig für Google und Barrierefreiheit).
+         Weniger ist mehr: lieber 9 starke Bilder als 40 durchschnittliche. -->
+    <section class="section gallery-section" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title" class="section-title center">Ausgewählte Momente</h2>
+        <p class="section-sub center">Tippt auf ein Bild, um es groß zu sehen.</p>
+
+        <ul class="gallery" role="list">
+          <li><button class="gallery-item" type="button" data-full="images/galerie-01.jpg"><img src="images/galerie-01.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Bräutigam umarmt die Braut am Attersee, sie reißt den Strauß jubelnd in die Höhe"></button></li>
+          <li><button class="gallery-item tall" type="button" data-full="images/galerie-02.jpg"><img src="images/galerie-02.jpg" width="1080" height="1521" loading="lazy" decoding="async" alt="Braut lacht am Seeufer, im Hintergrund Segelboote am Attersee"></button></li>
+          <li><button class="gallery-item" type="button" data-full="images/galerie-03.jpg"><img src="images/galerie-03.jpg" width="1400" height="875" loading="lazy" decoding="async" alt="Brautpaar zieht durch das Spalier der Gäste aus der Waldtrauung, ein Hund läuft mit"></button></li>
+          <li><button class="gallery-item tall" type="button" data-full="images/galerie-04.jpg"><img src="images/galerie-04.jpg" width="1080" height="1620" loading="lazy" decoding="async" alt="Bräutigam kniet zwischen zwei Blumenmädchen in bunten Kleidern"></button></li>
+          <li><button class="gallery-item" type="button" data-full="images/galerie-05.jpg"><img src="images/galerie-05.jpg" width="1155" height="1080" loading="lazy" decoding="async" alt="Drohnenfoto: alle Gäste bilden ein Herz auf der Wiese, das Brautpaar in der Mitte"></button></li>
+          <li><button class="gallery-item" type="button" data-full="images/galerie-06.jpg"><img src="images/galerie-06.jpg" width="1400" height="788" loading="lazy" decoding="async" alt="Die Trauzeugen tragen den Bräutigam lachend auf Händen"></button></li>
+          <li><button class="gallery-item tall" type="button" data-full="images/galerie-07.jpg"><img src="images/galerie-07.jpg" width="1080" height="1620" loading="lazy" decoding="async" alt="Hochzeitstorte mit Rosen und Namensschild des Brautpaars"></button></li>
+          <li><button class="gallery-item" type="button" data-full="images/galerie-08.jpg"><img src="images/galerie-08.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Braut tanzt ausgelassen mit den Gästen auf der Tanzfläche"></button></li>
+          <li><button class="gallery-item" type="button" data-full="images/galerie-09.jpg"><img src="images/galerie-09.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Hände des Brautpaars mit Eheringen auf dem Brautstrauß"></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== SIGNATUR: BLAUE STUNDE ==============================
+         BILD: images/blaue-stunde.jpg (Querformat 1800×1200). Dein Wiedererkennungs-Bild. -->
+    <section class="signature" aria-labelledby="signature-title">
+      <div class="signature-media">
+        <img src="images/blaue-stunde.jpg" width="1600" height="1067" loading="lazy" decoding="async"
+             alt="Brautpaar küsst sich im Schilf am Attersee, dahinter die Berge">
+      </div>
+      <div class="signature-text">
+        <p class="eyebrow">Meine Signatur</p>
+        <h2 id="signature-title">Zwanzig Minuten Blaue Stunde – nur für euch zwei</h2>
+        <p>
+          Wenn die Sonne weg ist und der Himmel tiefblau wird, entführe ich euch für ein paar Minuten von der Feier.
+          Ruhig, ohne Stress, mit Blick auf die Landschaft. Aus diesen Minuten entstehen oft die Bilder,
+          die später groß an der Wand hängen.
+        </p>
+        <p class="muted">Bei den Paketen „Reportage“ und „Ganzer Tag“ immer dabei, wenn das Wetter mitspielt.</p>
+      </div>
+    </section>
+
+    <!-- ============================== ÜBER MICH ==============================
+         BILD: images/ueber-mich.jpg – ein sympathisches, echtes Porträt von dir (gern bei der Arbeit). -->
+    <section class="section about" id="ueber-mich" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <img src="images/ueber-mich.jpg" width="900" height="1125" loading="lazy" decoding="async"
+               alt="Sebastian Pillinger kniet mit Kamera und Blitzschirm auf einem Steg am Wörthersee">
+        </div>
+        <div class="about-text">
+          <p class="eyebrow">Servus, ich bin Sebastian</p>
+          <h2 id="about-title" class="section-title">Der Fotograf, den eure Gäste kaum bemerken</h2>
+          <!-- TEXT: Persönlich bleiben. Was macht dich aus? Warum Hochzeiten? Ein, zwei private Details. -->
+          <p>
+            Ich komme aus Oberösterreich, lebe in Graz und bin über die Berge zur Fotografie gekommen.
+            Jahrelang habe ich große Events und Reportagen fotografiert, vom Linz Marathon bis zur Businessgala.
+            Dort lernt man vor allem eins: im richtigen Moment am richtigen Platz zu sein, ohne zu stören.
+          </p>
+          <p>
+            Genau das mache ich an eurer Hochzeit. Ich lenke nicht, ich beobachte. Und wenn ich doch einmal
+            Regie führe, beim Gruppenfoto oder in der Blauen Stunde, dann kurz, locker und mit einem Schmäh.
+          </p>
+          <ul class="facts" aria-label="Fakten über mich">
+            <li><strong>Gewerblicher Berufsfotograf</strong> · Mitglied der WKO, Landesinnung Berufsfotografie</li>
+            <li><strong>Erfahrung aus Event- und Hotelfotografie</strong> · ruhig auch, wenn es hektisch wird</li>
+            <!-- ANPASSEN: Nur nennen, was stimmt (z. B. "Zwei Kamerasysteme, Ersatzakkus, doppelte Speicherkarten"). -->
+            <li><strong>Doppelte Sicherung</strong> · zwei Kameras, Bilder parallel auf zwei Speicherkarten</li>
+            <li><strong>Unterwegs in ganz Österreich</strong> · Basis in Micheldorf (OÖ) und Graz</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ABLAUF ============================== -->
+    <section class="section process" id="ablauf" aria-labelledby="process-title">
+      <div class="container">
+        <p class="eyebrow center">So einfach geht's</p>
+        <h2 id="process-title" class="section-title center">Von der Anfrage bis zur Galerie</h2>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-no" aria-hidden="true">1</span>
+            <h3>Anfrage</h3>
+            <p>Ihr schickt mir euer Datum. Ich melde mich innerhalb von 24 Stunden und sage euch, ob ich frei bin.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-no" aria-hidden="true">2</span>
+            <h3>Kennenlernen</h3>
+            <p>Bei einem Kaffee oder per Videocall. Unverbindlich und kostenlos. Ihr merkt schnell, ob die Chemie passt.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-no" aria-hidden="true">3</span>
+            <h3>Termin fixieren</h3>
+            <p>Mit einer schriftlichen Terminreservierung und einer Anzahlung ist euer Tag fix für euch reserviert.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-no" aria-hidden="true">4</span>
+            <h3>Euer Tag</h3>
+            <p>Ihr feiert, ich fotografiere. Den Zeitplan gehen wir vorher gemeinsam durch, damit nichts fehlt.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-no" aria-hidden="true">5</span>
+            <h3>Eure Bilder</h3>
+            <p>Nach einer Woche gibt's eine erste Vorschau, nach drei Wochen die komplette Online-Galerie zum Teilen.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== PAKETE ==============================
+         PREISE ANPASSEN: Die Werte unten sind Vorschläge auf Basis des Marktvergleichs (OÖ/Steiermark).
+         "Ganzer Tag" entspricht deinem bisherigen Regulärpreis. Bitte vor dem Upload mit deiner Kalkulation abgleichen.
+         Wenn du keine Preise zeigen willst: lass zumindest "ab"-Preise stehen (siehe Strategie-Dokument). -->
+    <section class="section packages" id="pakete" aria-labelledby="packages-title">
+      <div class="container">
+        <p class="eyebrow center">Pakete 2027 &amp; 2028</p>
+        <h2 id="packages-title" class="section-title center">Klare Preise, keine Überraschungen</h2>
+        <p class="section-sub center">Alle Pakete inklusive Bildbearbeitung, Online-Galerie und privaten Nutzungsrechten.</p>
+
+        <div class="package-grid">
+          <article class="package reveal">
+            <h3>Kleine Feier</h3>
+            <p class="package-for">Standesamt, Agape, kleine Runde</p>
+            <p class="price"><span class="price-from">ab</span> 790&nbsp;€</p>
+            <ul>
+              <li>bis zu 3 Stunden Begleitung</li>
+              <li>Trauung, Gratulation, Paar- &amp; Familienfotos</li>
+              <li>mind. 120 bearbeitete Bilder</li>
+              <li>Online-Galerie zum Teilen &amp; Downloaden</li>
+            </ul>
+            <a class="btn btn-outline" href="#anfrage" data-package="Kleine Feier">Anfragen</a>
+          </article>
+
+          <article class="package package-featured reveal">
+            <p class="badge">Am häufigsten gewählt</p>
+            <h3>Reportage</h3>
+            <p class="package-for">Von der Trauung bis zum Eröffnungstanz</p>
+            <p class="price"><span class="price-from">ab</span> 1.690&nbsp;€</p>
+            <ul>
+              <li>bis zu 8 Stunden Begleitung</li>
+              <li>Paarshooting in der Blauen Stunde</li>
+              <li>mind. 300 bearbeitete Bilder</li>
+              <li>Vorschau nach 1 Woche</li>
+              <li>Online-Galerie zum Teilen &amp; Downloaden</li>
+            </ul>
+            <a class="btn btn-primary" href="#anfrage" data-package="Reportage">Anfragen</a>
+          </article>
+
+          <article class="package reveal">
+            <h3>Ganzer Tag</h3>
+            <p class="package-for">Vom Getting Ready bis zur Party</p>
+            <p class="price"><span class="price-from">ab</span> 2.200&nbsp;€</p>
+            <ul>
+              <li>bis zu 12 Stunden Begleitung</li>
+              <li>Getting Ready, Trauung, Feier, Party</li>
+              <li>Paarshooting in der Blauen Stunde</li>
+              <li>mind. 400 bearbeitete Bilder</li>
+              <li>Vorschau nach 1 Woche</li>
+            </ul>
+            <a class="btn btn-outline" href="#anfrage" data-package="Ganzer Tag">Anfragen</a>
+          </article>
+        </div>
+
+        <div class="extras">
+          <h3>Gern dazu</h3>
+          <ul>
+            <!-- ANPASSEN: Preise für Extras ergänzen oder "auf Anfrage" lassen -->
+            <li><strong>„In the Box“</strong> – das kreativste Gruppenbild eurer Gäste als große Collage <span class="muted">· auf Anfrage</span></li>
+            <li><strong>Kennenlern-Shooting</strong> vor der Hochzeit, damit ihr euch vor der Kamera wohlfühlt <span class="muted">· auf Anfrage</span></li>
+            <li><strong>Analoge Filmrolle</strong> für ein paar Bilder mit echtem Filmkorn <span class="muted">· auf Anfrage</span></li>
+          </ul>
+          <p class="fineprint">
+            Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung. Fahrtkosten 0,50&nbsp;€/km ab Micheldorf oder Graz,
+            je nachdem, was näher liegt. Es gelten meine <a href="agb.html">AGB</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== KUNDENSTIMMEN ==============================
+         WICHTIG: Nur ECHTE Stimmen mit Zustimmung der Paare verwenden. Erfundene Bewertungen sind
+         irreführend und in Österreich wettbewerbswidrig (UWG).
+         Solange du noch keine Hochzeits-Stimmen hast: Stimmen von Event-/Business-Kund:innen
+         oder Google-Bewertungen nehmen (Herkunft angeben). Leere Platzhalter VOR dem Upload ersetzen
+         oder den ganzen Abschnitt auskommentieren. -->
+    <section class="section testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <h2 id="testimonials-title" class="section-title center">Was andere sagen</h2>
+        <div class="testimonial-grid">
+          <figure class="testimonial reveal">
+            <blockquote><p>„[Platzhalter] Hier steht eine echte Kundenstimme, idealerweise 2–3 Sätze darüber, wie es sich angefühlt hat, mit dir zu arbeiten.“</p></blockquote>
+            <figcaption>— [Vorname &amp; Vorname] · [Location, Jahr]</figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <blockquote><p>„[Platzhalter] Zweite echte Stimme. Gut sind konkrete Details: Wie warst du am Tag, wie schnell kamen die Bilder?“</p></blockquote>
+            <figcaption>— [Name] · [Anlass, z.&nbsp;B. Firmenevent oder Hochzeit]</figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <blockquote><p>„[Platzhalter] Dritte echte Stimme, z.&nbsp;B. aus einer Google-Bewertung.“</p></blockquote>
+            <figcaption>— [Name] · Google-Bewertung</figcaption>
+          </figure>
+        </div>
+        <!-- ANPASSEN: Link zu deinem Google-Unternehmensprofil, sobald es Bewertungen gibt -->
+        <!-- <p class="center"><a class="text-link" href="https://g.page/r/DEINE-ID/review">Alle Bewertungen auf Google lesen</a></p> -->
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section faq" id="fragen" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <h2 id="faq-title" class="section-title center">Fragen, die mir oft gestellt werden</h2>
+
+        <div class="faq-list">
+          <details>
+            <summary>Wie weit im Voraus sollten wir buchen?</summary>
+            <p>Beliebte Samstage im Sommer sind oft 12 bis 18 Monate vorher vergeben. Fragt also am besten an, sobald euer Datum fix ist. Kurzfristige Termine klappen trotzdem manchmal, fragen kostet nichts.</p>
+          </details>
+          <details>
+            <summary>Müssen wir posieren? Wir sind total kamerascheu.</summary>
+            <p>Nein. Die meisten Paare sagen das am Anfang. Ich fotografiere überwiegend ungestellt. Beim Paarshooting gebe ich kleine Impulse statt starrer Posen, damit ihr euch einfach miteinander beschäftigt. Nach fünf Minuten habt ihr die Kamera meistens vergessen.</p>
+          </details>
+          <details>
+            <summary>Wie viele Bilder bekommen wir und wann?</summary>
+            <p>Je nach Paket mindestens 120 bis 400 sorgfältig bearbeitete Bilder. Nach einer Woche bekommt ihr eine erste Vorschau, nach drei Wochen die komplette Online-Galerie zum Herunterladen und Teilen.</p>
+          </details>
+          <details>
+            <summary>Wie läuft die Reservierung ab?</summary>
+            <p>Nach dem Kennenlernen bekommt ihr eine schriftliche Terminreservierung. Mit der Unterschrift und einer Anzahlung ist euer Datum fix. Den Rest zahlt ihr bequem per Rechnung nach der Hochzeit. Alle Bedingungen findet ihr transparent in meinen <a href="agb.html">AGB</a>.</p>
+          </details>
+          <details>
+            <summary>Was passiert, wenn du krank wirst?</summary>
+            <p>Das ist zum Glück selten. Falls doch, kümmere ich mich in Absprache mit euch um einen gleichwertigen Ersatzfotografen aus meinem Netzwerk.</p>
+          </details>
+          <details>
+            <summary>Fotografierst du auch außerhalb von Oberösterreich und der Steiermark?</summary>
+            <p>Sehr gern. Ich bin in ganz Österreich und darüber hinaus unterwegs. Die Fahrtkosten berechne ich mit 0,50 € pro Kilometer ab Micheldorf oder Graz, je nachdem, was näher liegt.</p>
+          </details>
+          <details>
+            <summary>Was ist, wenn es regnet?</summary>
+            <p>Dann gibt es Regenschirmbilder, und die sind oft die schönsten. Ich kenne die gängigen Schlechtwetter-Spots und plane mit euch vorher einen Plan B.</p>
+          </details>
+          <details>
+            <summary>Dürfen wir die Bilder drucken und teilen?</summary>
+            <p>Natürlich. Ihr dürft die Bilder privat unbegrenzt nutzen: drucken, ins Fotobuch, auf Social Media, an eure Gäste weitergeben. Eine Veröffentlichung von euch auf meiner Website gibt's nur, wenn ihr ausdrücklich zustimmt.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ANFRAGE / FORMULAR ==============================
+         Versand: Standardmäßig Netlify Forms (funktioniert automatisch, wenn die Seite auf Netlify liegt).
+         Alternative Formspree: in js/main.js bei FORM_ENDPOINT deine Formspree-URL eintragen.
+         Details: siehe ANLEITUNG.md -->
+    <section class="section inquiry" id="anfrage" aria-labelledby="inquiry-title">
+      <div class="container inquiry-grid">
+        <div class="inquiry-intro">
+          <p class="eyebrow">Wunschtermin prüfen</p>
+          <h2 id="inquiry-title" class="section-title">Erzählt mir von eurem Tag</h2>
+          <p>Schickt mir euer Datum und ein paar Zeilen über euch. Ich melde mich innerhalb von 24 Stunden mit meiner Verfügbarkeit und allen Details. Unverbindlich und kostenlos.</p>
+          <ul class="contact-list">
+            <li><span class="contact-label">E-Mail</span> <a href="mailto:foto@sebastian-pillinger.at">foto@sebastian-pillinger.at</a></li>
+            <li><span class="contact-label">Telefon &amp; WhatsApp</span> <a href="tel:+4367762026186">+43 677 620 261 86</a></li>
+            <!-- ANPASSEN: WhatsApp-Direktlink (Nummer ohne + und Leerzeichen) -->
+            <li><span class="contact-label">WhatsApp</span> <a href="https://wa.me/4367762026186" rel="noopener">Nachricht schreiben</a></li>
+          </ul>
+        </div>
+
+        <form class="inquiry-form" id="inquiry-form" name="hochzeitsanfrage" method="POST" action="/danke.html"
+              data-netlify="true" netlify-honeypot="firma" novalidate>
+          <input type="hidden" name="form-name" value="hochzeitsanfrage">
+          <!-- Spam-Falle: für Menschen unsichtbar, bitte nicht entfernen -->
+          <p class="hp" aria-hidden="true"><label>Firma <input name="firma" tabindex="-1" autocomplete="off"></label></p>
+
+          <div class="field">
+            <label for="f-names">Eure Namen <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-names" name="namen" type="text" required autocomplete="name" placeholder="z. B. Anna & Lukas" aria-describedby="e-names">
+            <p class="error" id="e-names" aria-live="polite"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-email">E-Mail <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" required autocomplete="email" inputmode="email" aria-describedby="e-email">
+              <p class="error" id="e-email" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Telefon <span class="opt">(optional)</span></label>
+              <input id="f-phone" name="telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-phone">
+              <p class="error" id="e-phone" aria-live="polite"></p>
             </div>
           </div>
-          <div class="testimonial-content">
-            <div class="quote-icon">“</div>
-            <blockquote>
-              <p>Sebastian hat unsere Hochzeit perfekt festgehalten. Er war unauffällig, aber immer zur richtigen Zeit am richtigen Platz. Die Fotos sind absolut natürlich und zeigen genau die Emotionen, wie wir sie erlebt haben!</p>
-            </blockquote>
-            <div class="rating">★★★★★</div>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-image">
-            <img src="bilder/Sport-012.jpg" alt="Eventagentur Graz" loading="lazy">
-            <div class="client-info">
-              <div class="client-name">Eventagentur Graz</div>
-              <div class="client-event">Firmen-Event</div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-date">Hochzeitsdatum <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-date" name="datum" type="date" required aria-describedby="e-date">
+              <label class="check inline"><input type="checkbox" id="f-date-open" name="datum_offen" value="ja"> Datum steht noch nicht fest</label>
+              <p class="error" id="e-date" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-location">Location / Ort</label>
+              <input id="f-location" name="location" type="text" placeholder="z. B. Schloss Kremsegg">
             </div>
           </div>
-          <div class="testimonial-content">
-            <div class="quote-icon">“</div>
-            <blockquote>
-              <p>Professionelle Arbeit und eine Freude, mit ihm zusammenzuarbeiten. Sebastian versteht es, die Essenz jeder Veranstaltung einzufangen. Die Bilder waren innerhalb von 48h fertig – unschlagbar!</p>
-            </blockquote>
-            <div class="rating">★★★★★</div>
+
+          <div class="field">
+            <label for="f-package">Welches Paket interessiert euch?</label>
+            <select id="f-package" name="paket">
+              <option value="Noch unsicher">Noch unsicher</option>
+              <option value="Kleine Feier">Kleine Feier (bis 3 Std.)</option>
+              <option value="Reportage">Reportage (bis 8 Std.)</option>
+              <option value="Ganzer Tag">Ganzer Tag (bis 12 Std.)</option>
+            </select>
           </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-image">
-            <img src="bilder/Sport-009.jpg" alt="Sportverein" loading="lazy">
-            <div class="client-info">
-              <div class="client-name">ASV Sportverein</div>
-              <div class="client-event">Kasberg Inferno</div>
-            </div>
+
+          <div class="field">
+            <label for="f-message">Erzählt mir von euch <span class="opt">(optional)</span></label>
+            <textarea id="f-message" name="nachricht" rows="5" placeholder="Wie stellt ihr euch euren Tag vor? Was ist euch bei den Bildern wichtig?"></textarea>
           </div>
-          <div class="testimonial-content">
-            <div class="quote-icon">“</div>
-            <blockquote>
-              <p>Die Action-Aufnahmen von unserem Rennen sind atemberaubend! Sebastian hat selbst bei Regen und schwierigen Lichtverhältnissen fantastische Bilder geliefert. Absolute Empfehlung für Sportevents!</p>
-            </blockquote>
-            <div class="rating">★★★★★</div>
+
+          <div class="field">
+            <label for="f-source">Wie habt ihr mich gefunden? <span class="opt">(optional)</span></label>
+            <select id="f-source" name="quelle">
+              <option value="">Bitte wählen</option>
+              <option>Google</option>
+              <option>Instagram</option>
+              <option>Empfehlung von Freunden</option>
+              <option>Location / Dienstleister</option>
+              <option>Hochzeitsportal</option>
+              <option>Hochzeitsmesse</option>
+              <option>Sonstiges</option>
+            </select>
           </div>
-        </div>
+
+          <p class="privacy-note">
+            Ich verwende eure Angaben nur, um eure Anfrage zu beantworten. Mehr dazu in der
+            <a href="datenschutz.html">Datenschutzerklärung</a>.
+          </p>
+
+          <button class="btn btn-primary btn-block" type="submit">Verfügbarkeit anfragen</button>
+          <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+        </form>
       </div>
-      <div class="testimonials-indicators"></div>
+    </section>
+
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="logo-name">Sebastian Pillinger</p>
+        <p class="muted">Hochzeitsfotografie in Oberösterreich, Graz &amp; der Steiermark</p>
+      </div>
+      <address>
+        Sebastian Pillinger Fotografie<br>
+        Hauptstraße 26, 4563 Micheldorf in Oberösterreich<br>
+        <a href="mailto:foto@sebastian-pillinger.at">foto@sebastian-pillinger.at</a> ·
+        <a href="tel:+4367762026186">+43 677 620 261 86</a>
+      </address>
+      <nav aria-label="Rechtliches">
+        <ul class="footer-links">
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="agb.html">AGB</a></li>
+          <!-- ANPASSEN: Instagram-Profil (einfacher Link, kein Einbetten = kein Datenschutzproblem) -->
+          <!-- <li><a href="https://www.instagram.com/DEIN-PROFIL/" rel="noopener">Instagram</a></li> -->
+        </ul>
+      </nav>
     </div>
-  </section>
-
-  <!-- Kontakt -->
-  <section id="contact" class="scroll-animation">
-    <h2>So findest du mich</h2>
-    <p>Email: <span class="contact-link" data-clipboard="sebastian.pillinger@gmx.at">sebastian.pillinger@gmx.at</span></p>
-    <p>Telefon: <span class="contact-link" data-clipboard="+43 677 62026186">+43 677 62026186</span></p>
-    <p>
-      <a href="https://instagram.com/vergrazt" target="_blank" class="contact-link instagram">
-        <img src="bilder/insta_w.png" alt="Instagram" style="max-height:2em; vertical-align:middle;">
-      </a>
-    </p>
-	<p>Ich freue mich über deine Anfrage!</p>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2025 Sebastian Pillinger</p>
-    <p><a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="container copyright">© <span id="year">2026</span> Sebastian Pillinger Fotografie · Diese Website setzt keine Cookies und kein Tracking ein.</p>
   </footer>
 
-  <script>
-    (function() {
-      'use strict';
-	  
-	  const burger = document.querySelector('.burger');
-	  const nav = document.querySelector('.nav-links');
+  <!-- Sticky Anfrage-Button für Handys -->
+  <a class="sticky-cta" href="#anfrage">Wunschtermin prüfen</a>
 
-	  burger.addEventListener('click', () => {
-		nav.classList.toggle('open');
-	  });
-      
-      // Scroll-Animation: Elemente fliegen sanft herein
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate');
-          }
-        });
-      }, { threshold: 0.33 });
-      document.querySelectorAll('.scroll-animation').forEach(el => observer.observe(el));
-      
-      // Portfolio-Daten (für Lightbox im SERVICES-Bereich)
-      const portfolioData = [
-        {
-          src: "bilder/Hochzeit-001.jpg",
-          alt: "Hochzeiten",
-          images: Array.from({ length: 59 }, (_, i) => `bilder/Hochzeit-${String(i+1).padStart(3, '0')}.jpg`)
-        },
-        {
-          src: "bilder/Event-001.jpg",
-          alt: "Events & Partys",
-          images: Array.from({ length: 18 }, (_, i) => `bilder/Event-${String(i+1).padStart(3, '0')}.jpg`)
-        },
-        {
-          src: "bilder/Sport-001.jpg",
-          alt: "Sportveranstaltungen",
-          images: Array.from({ length: 16 }, (_, i) => `bilder/Sport-${String(i+1).padStart(3, '0')}.jpg`)
-        },
-        {
-          src: "bilder/Tiere-001.jpg",
-          alt: "Haustiere",
-          images: Array.from({ length: 17 }, (_, i) => `bilder/Tiere-${String(i+1).padStart(3, '0')}.jpg`)
-        },
-        {
-          src: "bilder/Wildlife-001.jpg",
-          alt: "Wildlife",
-          images: Array.from({ length: 12 }, (_, i) => `bilder/Wildlife-${String(i+1).padStart(3, '0')}.jpg`)
-        },
-        {
-          src: "bilder/Landschaften-001.jpg",
-          alt: "Landschaften",
-          images: Array.from({ length: 64 }, (_, i) => `bilder/Landschaften-${String(i+1).padStart(3, '0')}.jpg`)
-        }
-      ];
-      
-      // DOM-Elemente für Portfolio & Lightbox
-      const portfolioGallery = document.getElementById('portfolio-gallery');
-      const lightbox = document.getElementById('lightbox');
-      const sliderContainer = document.getElementById('slider-container');
-      const arrowLeft = document.querySelector('.lightbox-arrow.left');
-      const arrowRight = document.querySelector('.lightbox-arrow.right');
-      const closeButton = document.querySelector('.lightbox-close');
-      
-      let currentIndex = 0;
-      let images = [];
-      let isAnimating = false;
-      let touchStartX = 0;
-      let touchStartY = 0;
-      let currentPosition = 0;
-      
-      // Portfolio initialisieren (optional, falls Portfolio genutzt wird)
-      portfolioData.forEach(item => {
-        const container = document.createElement('div');
-        container.className = 'image-container';
-        container.innerHTML = `
-          <img src="${item.src}" alt="${item.alt}" loading="lazy">
-          <div class="overlay-text">${item.alt}</div>
-        `;
-        container.addEventListener('click', () => openLightbox(item.src, item.images));
-        portfolioGallery.appendChild(container);
-      });
-      
-      // Lightbox-Funktionen
-      function openLightbox(initialSrc, imageList) {
-        document.documentElement.style.overflow = "hidden";
-        document.body.style.overflow = "hidden";
-        images = imageList;
-        currentIndex = images.indexOf(initialSrc);
-        if (currentIndex === -1) currentIndex = 0;
-        currentPosition = -currentIndex * 100;
-        
-        sliderContainer.innerHTML = '';
-        images.forEach(img => {
-          const slide = document.createElement('div');
-          slide.className = 'slider-item';
-          slide.innerHTML = `<img src="${img}" alt="Gallery Image">`;
-          sliderContainer.appendChild(slide);
-        });
-        
-        sliderContainer.style.transition = 'none';
-        sliderContainer.style.transform = `translateX(${currentPosition}%)`;
-        lightbox.classList.add("active");
-        preloadNeighbors(currentIndex);
-      }
-      
-      function closeLightbox() {
-        document.documentElement.style.overflow = "";
-        lightbox.classList.remove("active");
-        document.body.style.overflow = "auto";
-      }
-      
-      function changeImage(n, animate = false) {
-        const newIndex = (currentIndex + n + images.length) % images.length;
-        if (animate) {
-          isAnimating = true;
-          sliderContainer.style.transition = 'transform 0.3s var(--transition-timing)';
-        } else {
-          sliderContainer.style.transition = 'none';
-        }
-        currentIndex = newIndex;
-        currentPosition = -currentIndex * 100;
-        sliderContainer.style.transform = `translateX(${currentPosition}%)`;
-        if (animate) {
-          sliderContainer.addEventListener('transitionend', () => {
-            isAnimating = false;
-            preloadNeighbors(currentIndex);
-          }, { once: true });
-        } else { preloadNeighbors(currentIndex); }
-      }
-      
-      function preloadNeighbors(index) {
-        const prevIndex = (index - 1 + images.length) % images.length;
-        const nextIndex = (index + 1) % images.length;
-        new Image().src = images[prevIndex];
-        new Image().src = images[nextIndex];
-      }
-      
-      function handleTouchStart(e) {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-        sliderContainer.style.transition = 'none';
-      }
-      
-      function handleTouchMove(e) {
-        e.preventDefault();
-        if (isAnimating) return;
-        const touchX = e.touches[0].clientX;
-        const touchY = e.touches[0].clientY;
-        const deltaX = touchX - touchStartX;
-        const deltaY = touchY - touchStartY;
-        if (Math.abs(deltaY) > Math.abs(deltaX)) {
-          sliderContainer.style.transform = `translateY(${deltaY * 0.3}px)`;
-          return;
-        }
-        const movePercentage = (deltaX / window.innerWidth) * 100;
-        let newPosition = currentPosition + movePercentage;
-        sliderContainer.style.transform = `translateX(${newPosition}%)`;
-      }
-      
-      function handleTouchEnd(e) {
-        const endX = e.changedTouches[0].clientX;
-        const endY = e.changedTouches[0].clientY;
-        const deltaX = endX - touchStartX;
-        const deltaY = endY - touchStartY;
-        if (Math.abs(deltaY) > 100 && Math.abs(deltaY) > Math.abs(deltaX)) {
-          closeLightbox();
-          return;
-        }
-        if (Math.abs(deltaX) > window.innerWidth * 0.15) {
-          const direction = deltaX > 0 ? -1 : 1;
-          changeImage(direction, false);
-        } else {
-          sliderContainer.style.transition = 'transform 0.3s var(--transition-timing)';
-          sliderContainer.style.transform = `translateX(${currentPosition}%)`;
-        }
-      }
-      
-      lightbox.addEventListener('touchstart', handleTouchStart);
-      lightbox.addEventListener('touchmove', handleTouchMove);
-      lightbox.addEventListener('touchend', handleTouchEnd);
-      
-      lightbox.addEventListener('click', (e) => {
-        if(e.target === lightbox) closeLightbox();
-      });
-      
-      document.addEventListener('keydown', (e) => {
-        if (!lightbox.classList.contains('active')) return;
-        if (e.key === 'ArrowLeft') changeImage(-1, false);
-        else if (e.key === 'ArrowRight') changeImage(1, false);
-        else if (e.key === 'Escape') closeLightbox();
-      });
-      
-      arrowLeft.addEventListener('click', (e) => {
-        e.stopPropagation();
-        changeImage(-1, false);
-      });
-      arrowRight.addEventListener('click', (e) => {
-        e.stopPropagation();
-        changeImage(1, false);
-      });
-      
-      if (closeButton) {
-        closeButton.addEventListener('click', (e) => {
-          e.stopPropagation();
-          closeLightbox();
-        });
-      }
-      
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-          e.preventDefault();
-          const targetEl = document.getElementById(this.getAttribute('href').substring(1));
-          if (targetEl) {
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
-      
-      /* Copy-to-Clipboard: Beim Klick auf E-Mail oder Telefon erscheint "Kopiert!" dezent und verschwindet nach 1,5 Sekunden */
-      function copyToClipboard(text, element) {
-        navigator.clipboard.writeText(text).then(() => {
-          if (!element.getAttribute('data-original-text')) {
-            element.setAttribute('data-original-text', element.innerText);
-          }
-          element.innerText = "Kopiert!";
-          setTimeout(() => {
-            element.innerText = element.getAttribute('data-original-text');
-            element.removeAttribute('data-original-text');
-          }, 1500);
-        });
-      }
-      document.querySelectorAll('[data-clipboard]').forEach(el => {
-        el.addEventListener('click', () => {
-          copyToClipboard(el.getAttribute('data-clipboard'), el);
-        });
-      });
-      
-      /* --- Slider für den SERVICES-Bereich auf mobilen Geräten --- */
-      if (window.innerWidth <= 768) {
-        let servicesIndex = 0;
-        const servicesContainer = document.querySelector('.services-container');
-        const totalServices = document.querySelectorAll('.service-card').length;
-        const servicesIndicators = document.querySelector('.services-indicators');
-        
-        function updateServicesIndicators() {
-          const dots = servicesIndicators.querySelectorAll('.indicator');
-          dots.forEach((dot, idx) => {
-            dot.classList.toggle('active', idx === servicesIndex);
-          });
-        }
-        
-        for (let i = 0; i < totalServices; i++) {
-          const dot = document.createElement('span');
-          dot.className = 'indicator';
-          if (i === 0) dot.classList.add('active');
-          dot.addEventListener('click', () => {
-            servicesIndex = i;
-            servicesContainer.style.transition = 'transform 0.3s ease';
-            servicesContainer.style.transform = `translateX(-${servicesIndex * 100}vw)`;
-            updateServicesIndicators();
-            setTimeout(() => { servicesContainer.style.transition = 'none'; }, 300);
-          });
-          servicesIndicators.appendChild(dot);
-        }
-        
-        let sliderStartX = 0, sliderStartY = 0;
-        const servicesWrapper = document.querySelector('.services-slider-wrapper');
-        servicesWrapper.addEventListener('touchstart', (e) => {
-          sliderStartX = e.touches[0].clientX;
-          sliderStartY = e.touches[0].clientY;
-        });
-        servicesWrapper.addEventListener('touchmove', (e) => {
-          let deltaX = e.touches[0].clientX - sliderStartX;
-          let deltaY = e.touches[0].clientY - sliderStartY;
-          if (Math.abs(deltaX) > Math.abs(deltaY)) {
-            e.preventDefault();
-            const movePercentage = (deltaX / window.innerWidth) * 100;
-            servicesContainer.style.transform = `translateX(-${servicesIndex * 100 - movePercentage}vw)`;
-          }
-        });
-        servicesWrapper.addEventListener('touchend', (e) => {
-          const sliderEndX = e.changedTouches[0].clientX;
-          const delta = sliderEndX - sliderStartX;
-          if (Math.abs(delta) > 50) {
-            if (delta < 0 && servicesIndex < totalServices - 1) {
-              servicesIndex++;
-            } else if (delta > 0 && servicesIndex > 0) {
-              servicesIndex--;
-            }
-          }
-          servicesContainer.style.transition = 'transform 0.3s ease';
-          servicesContainer.style.transform = `translateX(-${servicesIndex * 100}vw)`;
-          updateServicesIndicators();
-          setTimeout(() => { servicesContainer.style.transition = 'none'; }, 300);
-        });
-      }
-      
-      /* --- Slider für den TESTIMONIALS-Bereich – identisch zu SERVICES --- */
-      if (window.innerWidth <= 768) {
-        let testimonialIndex = 0;
-        const testimonialsContainer = document.querySelector('.testimonials-container');
-        const totalTestimonials = document.querySelectorAll('.testimonial-card').length;
-        const testimonialsIndicators = document.querySelector('.testimonials-indicators');
-        
-        function updateTestimonialIndicators() {
-          const dots = testimonialsIndicators.querySelectorAll('.indicator');
-          dots.forEach((dot, idx) => {
-            dot.classList.toggle('active', idx === testimonialIndex);
-          });
-        }
-        
-        for (let i = 0; i < totalTestimonials; i++) {
-          const dot = document.createElement('span');
-          dot.className = 'indicator';
-          if (i === 0) dot.classList.add('active');
-          dot.addEventListener('click', () => {
-            testimonialIndex = i;
-            testimonialsContainer.style.transition = 'transform 0.3s ease';
-            testimonialsContainer.style.transform = `translateX(-${testimonialIndex * 100}vw)`;
-            updateTestimonialIndicators();
-            setTimeout(() => { testimonialsContainer.style.transition = 'none'; }, 300);
-          });
-          testimonialsIndicators.appendChild(dot);
-        }
-        
-        let testimonialStartX = 0, testimonialStartY = 0;
-        testimonialsContainer.addEventListener('touchstart', (e) => {
-          testimonialStartX = e.touches[0].clientX;
-          testimonialStartY = e.touches[0].clientY;
-        });
-        testimonialsContainer.addEventListener('touchmove', (e) => {
-          let deltaX = e.touches[0].clientX - testimonialStartX;
-          let deltaY = e.touches[0].clientY - testimonialStartY;
-          if (Math.abs(deltaX) > Math.abs(deltaY)) {
-            e.preventDefault();
-            const movePercentage = (deltaX / window.innerWidth) * 100;
-            testimonialsContainer.style.transform = `translateX(-${testimonialIndex * 100 - movePercentage}vw)`;
-          }
-        });
-        testimonialsContainer.addEventListener('touchend', (e) => {
-          const testimonialEndX = e.changedTouches[0].clientX;
-          const delta = testimonialEndX - testimonialStartX;
-          if (Math.abs(delta) > 50) {
-            if (delta < 0 && testimonialIndex < totalTestimonials - 1) {
-              testimonialIndex++;
-            } else if (delta > 0 && testimonialIndex > 0) {
-              testimonialIndex--;
-            }
-          }
-          testimonialsContainer.style.transition = 'transform 0.3s ease';
-          testimonialsContainer.style.transform = `translateX(-${testimonialIndex * 100}vw)`;
-          updateTestimonialIndicators();
-          setTimeout(() => { testimonialsContainer.style.transition = 'none'; }, 300);
-        });
-      }
-      
-      /* --- Öffne Lightbox beim Klick auf Service-Bild im SERVICES-Bereich --- */
-      document.querySelectorAll('.service-card .service-image img').forEach(img => {
-        img.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const card = e.target.closest('.service-card');
-          const galleryIndex = card.getAttribute('data-gallery-index');
-          if (galleryIndex !== null) {
-            const galleryData = portfolioData[galleryIndex];
-            openLightbox(galleryData.src, galleryData.images);
-          }
-        });
-      });
-    })();
-	
-	// Navigation Highlight on Scroll
-	  const navLinks = document.querySelectorAll('nav a');
-	  const sections = Array.from(navLinks).map(link => {
-		const id = link.getAttribute('href').substring(1);
-		return document.getElementById(id);
-	  });
+  <!-- Lightbox für die Galerie -->
+  <dialog class="lightbox" id="lightbox" aria-label="Bildansicht">
+    <button class="lightbox-close" type="button" aria-label="Schließen">×</button>
+    <button class="lightbox-nav prev" type="button" aria-label="Vorheriges Bild">‹</button>
+    <img src="" alt="" id="lightbox-img">
+    <button class="lightbox-nav next" type="button" aria-label="Nächstes Bild">›</button>
+  </dialog>
 
-	  function highlightNav() {
-		let index = sections.length;
-		while (--index >= 0) {
-		  const sectionTop = sections[index].offsetTop - 100;
-		  if (window.scrollY >= sectionTop) {
-			navLinks.forEach(link => link.classList.remove('active-nav-link'));
-			navLinks[index].classList.add('active-nav-link');
-			break;
-		  }
-		}
-	  }
-	  window.addEventListener('scroll', highlightNav);
-  </script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

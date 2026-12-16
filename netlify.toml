@@ -1,0 +1,42 @@
+# Netlify-Einstellungen (wird nur auf Netlify gelesen, schadet anderswo nicht)
+[build]
+  publish = "."
+
+# Alte Adressen deiner Adobe-Portfolio-Seite auf die neue Seite umleiten (wichtig für Google)
+[[redirects]]
+  from = "/hochzeit"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/agb"
+  to = "/agb.html"
+  status = 301
+[[redirects]]
+  from = "/datenschutz"
+  to = "/datenschutz.html"
+  status = 301
+[[redirects]]
+  from = "/impressum"
+  to = "/impressum.html"
+  status = 301
+[[redirects]]
+  from = "/kontakt"
+  to = "/#anfrage"
+  status = 301
+[[redirects]]
+  from = "/uber-mich"
+  to = "/#ueber-mich"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
