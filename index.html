@@ -234,13 +234,13 @@
             Und wenn ich doch einmal Regie führe, beim Gruppenfoto oder beim Paarshooting, dann kurz, locker und mit einem Schmäh.
           </p>
           <p>
-            Als Techniker bin ich gern gut vorbereitet: Zeitplan, Location und Plan B bei Regen gehen wir vorher gemeinsam durch.
-            Ihr müsst euch an eurem Tag um nichts kümmern, außer ums Feiern.
+            Bevor die Kamera zum Beruf wurde, habe ich Technik studiert (Ing., MSc). Davon profitiert ihr: Ich plane gründlich
+            und behalte auch dann den Überblick, wenn der Zeitplan wackelt. Zeitplan, Location und Plan B bei Regen gehen wir
+            vorher gemeinsam durch. Ihr müsst euch an eurem Tag um nichts kümmern, außer ums Feiern.
           </p>
           <ul class="facts" aria-label="Fakten über mich">
             <li><strong>Gewerblicher Berufsfotograf</strong> · Mitglied der WKO, Landesinnung Berufsfotografie</li>
             <li><strong>Erfahrung aus Event- und Hotelfotografie</strong> · ruhig auch, wenn es hektisch wird</li>
-            <!-- ANPASSEN: Nur nennen, was stimmt (z. B. "Zwei Kamerasysteme, Ersatzakkus, doppelte Speicherkarten"). -->
             <li><strong>Doppelte Sicherung</strong> · zwei Kameras, Bilder parallel auf zwei Speicherkarten</li>
             <li><strong>Unterwegs in ganz Österreich</strong> · Basis in Micheldorf (OÖ) und Graz</li>
           </ul>
@@ -445,7 +445,12 @@
         <div class="inquiry-intro">
           <p class="eyebrow">Wunschtermin prüfen</p>
           <h2 id="inquiry-title" class="section-title">Erzählt mir von eurem Tag</h2>
-          <p>Schickt mir euer Datum und ein paar Zeilen über euch. Ich melde mich innerhalb von 24 Stunden mit meiner Verfügbarkeit und allen Details. Unverbindlich und kostenlos.</p>
+          <p>Ein paar Fragen zum Antippen, dann wisst ihr in 24 Stunden, ob ich an eurem Tag frei bin. Mit allen Details und ganz unverbindlich.</p>
+          <ul class="inquiry-promises">
+            <li>Antwort innerhalb von 24 Stunden</li>
+            <li>Kostenloses Kennenlernen bei Kaffee oder per Videocall</li>
+            <li>Keine versteckten Kosten</li>
+          </ul>
           <ul class="contact-list">
             <li><span class="contact-label">E-Mail</span> <a href="mailto:foto@sebastian-pillinger.at">foto@sebastian-pillinger.at</a></li>
             <li><span class="contact-label">Telefon &amp; WhatsApp</span> <a href="tel:+4367762026186">+43 677 620 261 86</a></li>
@@ -454,79 +459,125 @@
           </ul>
         </div>
 
-        <form class="inquiry-form" id="inquiry-form" name="hochzeitsanfrage" method="POST" action="/danke.html"
+        <form class="inquiry-form wizard" id="inquiry-form" name="hochzeitsanfrage" method="POST" action="/danke.html"
               data-netlify="true" netlify-honeypot="firma" novalidate>
           <input type="hidden" name="form-name" value="hochzeitsanfrage">
           <!-- Spam-Falle: für Menschen unsichtbar, bitte nicht entfernen -->
           <p class="hp" aria-hidden="true"><label>Firma <input name="firma" tabindex="-1" autocomplete="off"></label></p>
 
-          <div class="field">
-            <label for="f-names">Eure Namen <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-names" name="namen" type="text" required autocomplete="name" placeholder="z. B. Anna & Lukas" aria-describedby="e-names">
-            <p class="error" id="e-names" aria-live="polite"></p>
+          <div class="wizard-progress" aria-hidden="true">
+            <span class="wizard-count">Schritt <b id="wizard-current">1</b> von 6</span>
+            <span class="wizard-bar"><span id="wizard-fill"></span></span>
           </div>
+          <p class="visually-hidden" id="wizard-live" aria-live="polite"></p>
 
-          <div class="field-row">
+          <!-- Schritt 1 -->
+          <fieldset class="step-panel" data-step="1">
+            <legend tabindex="-1">Wann heiratet ihr?</legend>
+            <p class="step-hint">Einfach antippen, dauert keine Minute.</p>
+            <div class="tiles tiles-2">
+              <label class="tile"><input type="radio" name="jahr" value="2027" required><span>2027</span></label>
+              <label class="tile"><input type="radio" name="jahr" value="2028"><span>2028</span></label>
+              <label class="tile"><input type="radio" name="jahr" value="2029 oder später"><span>2029 oder später</span></label>
+              <label class="tile"><input type="radio" name="jahr" value="Noch offen"><span>Noch offen</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Schritt 2 -->
+          <fieldset class="step-panel" data-step="2">
+            <legend tabindex="-1">Wo feiert ihr ungefähr?</legend>
+            <div class="tiles tiles-2">
+              <label class="tile"><input type="radio" name="region" value="Oberösterreich" required><span>Oberösterreich</span></label>
+              <label class="tile"><input type="radio" name="region" value="Graz &amp; Steiermark"><span>Graz &amp; Steiermark</span></label>
+              <label class="tile"><input type="radio" name="region" value="Salzburg"><span>Salzburg</span></label>
+              <label class="tile"><input type="radio" name="region" value="Wien &amp; Niederösterreich"><span>Wien &amp; Niederösterreich</span></label>
+              <label class="tile"><input type="radio" name="region" value="Kärnten oder anderswo"><span>Kärnten oder anderswo</span></label>
+              <label class="tile"><input type="radio" name="region" value="Noch offen"><span>Noch offen</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Schritt 3 -->
+          <fieldset class="step-panel" data-step="3">
+            <legend tabindex="-1">Was soll ich für euch festhalten?</legend>
+            <div class="tiles">
+              <label class="tile tile-wide"><input type="radio" name="umfang" value="Trauung und Gratulation" data-suggest="Kleine Feier" required><span>Die Trauung<small>Standesamt, Gratulation, ein paar Paarbilder</small></span></label>
+              <label class="tile tile-wide"><input type="radio" name="umfang" value="Trauung bis Eröffnungstanz" data-suggest="Reportage"><span>Trauung bis Eröffnungstanz<small>Die wichtigsten Momente plus Paarshooting</small></span></label>
+              <label class="tile tile-wide"><input type="radio" name="umfang" value="Ganzer Tag" data-suggest="Ganzer Tag"><span>Den ganzen Tag<small>Vom Getting Ready bis zur Party</small></span></label>
+              <label class="tile tile-wide"><input type="radio" name="umfang" value="Weiß ich noch nicht" data-suggest="Noch unsicher"><span>Wissen wir noch nicht<small>Kein Problem, das klären wir gemeinsam</small></span></label>
+            </div>
+          </fieldset>
+
+          <!-- Schritt 4 -->
+          <fieldset class="step-panel" data-step="4">
+            <legend tabindex="-1">Welches Paket spricht euch an?</legend>
+            <div class="tiles">
+              <label class="tile tile-wide" data-pkg="Kleine Feier"><input type="radio" name="paket" value="Kleine Feier" required><span>Kleine Feier<small>bis 3 Stunden · ab 790 €</small></span></label>
+              <label class="tile tile-wide" data-pkg="Reportage"><input type="radio" name="paket" value="Reportage"><span>Reportage<small>bis 8 Stunden · ab 1.690 €</small></span></label>
+              <label class="tile tile-wide" data-pkg="Ganzer Tag"><input type="radio" name="paket" value="Ganzer Tag"><span>Ganzer Tag<small>bis 12 Stunden · ab 2.200 €</small></span></label>
+              <label class="tile tile-wide" data-pkg="Noch unsicher"><input type="radio" name="paket" value="Noch unsicher"><span>Noch unsicher<small>Ich berate euch gern</small></span></label>
+            </div>
+          </fieldset>
+
+          <!-- Schritt 5 -->
+          <fieldset class="step-panel" data-step="5">
+            <legend tabindex="-1">Wie habt ihr mich gefunden?</legend>
+            <div class="tiles tiles-2">
+              <label class="tile"><input type="radio" name="quelle" value="Google"><span>Google</span></label>
+              <label class="tile"><input type="radio" name="quelle" value="Instagram"><span>Instagram</span></label>
+              <label class="tile"><input type="radio" name="quelle" value="Empfehlung"><span>Empfehlung</span></label>
+              <label class="tile"><input type="radio" name="quelle" value="Location / Dienstleister"><span>Location oder Dienstleister</span></label>
+              <label class="tile"><input type="radio" name="quelle" value="Hochzeitsportal / Messe"><span>Hochzeitsportal oder Messe</span></label>
+              <label class="tile"><input type="radio" name="quelle" value="Sonstiges"><span>Anders</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Schritt 6 -->
+          <fieldset class="step-panel" data-step="6">
+            <legend tabindex="-1">Fast geschafft! Wohin darf ich euch schreiben?</legend>
+            <div class="field">
+              <label for="f-names">Eure Namen <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-names" name="namen" type="text" required autocomplete="name" placeholder="z. B. Anna & Lukas" aria-describedby="e-names">
+              <p class="error" id="e-names" aria-live="polite"></p>
+            </div>
             <div class="field">
               <label for="f-email">E-Mail <span class="req" aria-hidden="true">*</span></label>
               <input id="f-email" name="email" type="email" required autocomplete="email" inputmode="email" aria-describedby="e-email">
               <p class="error" id="e-email" aria-live="polite"></p>
             </div>
             <div class="field">
-              <label for="f-phone">Telefon <span class="opt">(optional)</span></label>
+              <label for="f-phone">Telefon oder WhatsApp <span class="opt">(optional, für eine schnelle Antwort)</span></label>
               <input id="f-phone" name="telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-phone">
               <p class="error" id="e-phone" aria-live="polite"></p>
             </div>
+            <details class="more-fields">
+              <summary>Datum, Location oder eine Nachricht ergänzen <span class="opt">(optional)</span></summary>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-date">Hochzeitsdatum</label>
+                  <input id="f-date" name="datum" type="date" aria-describedby="e-date">
+                  <p class="error" id="e-date" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="f-location">Location / Ort</label>
+                  <input id="f-location" name="location" type="text" placeholder="z. B. Schloss Kremsegg">
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-message">Erzählt mir von euch</label>
+                <textarea id="f-message" name="nachricht" rows="4" placeholder="Wie stellt ihr euch euren Tag vor? Was ist euch bei den Bildern wichtig?"></textarea>
+              </div>
+            </details>
+            <p class="privacy-note">
+              Unverbindlich und kostenlos. Ich verwende eure Angaben nur, um eure Anfrage zu beantworten.
+              Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.
+            </p>
+            <button class="btn btn-primary btn-block" type="submit">Verfügbarkeit anfragen</button>
+          </fieldset>
+
+          <div class="wizard-nav">
+            <button class="wizard-back" type="button" hidden>← Zurück</button>
+            <button class="wizard-next btn btn-outline btn-small" type="button" hidden>Weiter</button>
           </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="f-date">Hochzeitsdatum <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-date" name="datum" type="date" required aria-describedby="e-date">
-              <label class="check inline"><input type="checkbox" id="f-date-open" name="datum_offen" value="ja"> Datum steht noch nicht fest</label>
-              <p class="error" id="e-date" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="f-location">Location / Ort</label>
-              <input id="f-location" name="location" type="text" placeholder="z. B. Schloss Kremsegg">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="f-package">Welches Paket interessiert euch?</label>
-            <select id="f-package" name="paket">
-              <option value="Noch unsicher">Noch unsicher</option>
-              <option value="Kleine Feier">Kleine Feier (bis 3 Std.)</option>
-              <option value="Reportage">Reportage (bis 8 Std.)</option>
-              <option value="Ganzer Tag">Ganzer Tag (bis 12 Std.)</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="f-message">Erzählt mir von euch <span class="opt">(optional)</span></label>
-            <textarea id="f-message" name="nachricht" rows="5" placeholder="Wie stellt ihr euch euren Tag vor? Was ist euch bei den Bildern wichtig?"></textarea>
-          </div>
-
-          <div class="field">
-            <label for="f-source">Wie habt ihr mich gefunden? <span class="opt">(optional)</span></label>
-            <select id="f-source" name="quelle">
-              <option value="">Bitte wählen</option>
-              <option>Google</option>
-              <option>Instagram</option>
-              <option>Empfehlung von Freunden</option>
-              <option>Location / Dienstleister</option>
-              <option>Hochzeitsportal</option>
-              <option>Hochzeitsmesse</option>
-              <option>Sonstiges</option>
-            </select>
-          </div>
-
-          <p class="privacy-note">
-            Ich verwende eure Angaben nur, um eure Anfrage zu beantworten. Mehr dazu in der
-            <a href="datenschutz.html">Datenschutzerklärung</a>.
-          </p>
-
-          <button class="btn btn-primary btn-block" type="submit">Verfügbarkeit anfragen</button>
           <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
         </form>
       </div>

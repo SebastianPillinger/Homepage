@@ -415,3 +415,57 @@ input:disabled { background: var(--c-bg-alt); color: var(--c-ink-soft); }
 .cta-box { background: var(--c-bg-alt); border-radius: var(--radius); padding: clamp(1.8rem, 4vw, 3rem); margin: 3.5rem 0 1rem; text-align: center; }
 .cta-box h2 { margin-top: 0; }
 .cta-box .btn { margin-top: 1rem; }
+
+/* ---------- Mehrstufiges Anfrageformular ---------- */
+.inquiry-promises { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .5rem; }
+.inquiry-promises li { padding-left: 1.6rem; position: relative; }
+.inquiry-promises li::before { content: "✓"; position: absolute; left: 0; color: var(--c-accent); font-weight: 700; }
+.wizard fieldset { border: 0; padding: 0; margin: 0 0 2rem; min-width: 0; }
+.wizard legend { font-family: var(--f-serif); font-size: clamp(1.45rem, 3vw, 1.85rem); line-height: 1.25; padding: 0; margin-bottom: 1.2rem; outline: none; }
+.step-hint { color: var(--c-ink-soft); margin: -.6rem 0 1.2rem; font-size: .95rem; }
+.wizard-progress { display: none; }
+.wizard-nav { display: none; }
+.wizard.is-wizard .step-panel { display: none; margin-bottom: 0; }
+.wizard.is-wizard .step-panel.is-active { display: block; animation: stepIn .35s ease; }
+.wizard.is-wizard .wizard-progress { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.6rem; font-size: .82rem; color: var(--c-ink-soft); letter-spacing: .04em; }
+.wizard-count { white-space: nowrap; }
+.wizard-count b { color: var(--c-ink); }
+.wizard-bar { flex: 1; height: 4px; background: var(--c-bg-alt); border-radius: 4px; overflow: hidden; }
+.wizard-bar span { display: block; height: 100%; width: 16%; background: var(--c-accent); transition: width .4s ease; }
+.wizard.is-wizard .wizard-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.4rem; min-height: 2.5rem; }
+.wizard-back { background: none; border: 0; padding: .5rem 0; font: inherit; color: var(--c-ink-soft); cursor: pointer; }
+.wizard-back:hover { color: var(--c-ink); }
+.wizard-next { margin-left: auto; }
+@keyframes stepIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wizard.is-wizard .step-panel.is-active { animation: none; } }
+
+.tiles { display: grid; gap: .7rem; }
+.tiles-2 { grid-template-columns: 1fr 1fr; }
+.tile { position: relative; margin: 0; cursor: pointer; font-weight: 400; }
+.tile input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+.tile span {
+  display: flex; flex-direction: column; justify-content: center; min-height: 64px; height: 100%;
+  padding: .9rem 1.1rem; border: 1px solid #cfc4b5; border-radius: var(--radius); background: var(--c-white);
+  font-size: 1.02rem; font-weight: 600; color: var(--c-ink); transition: border-color .2s, background .2s, transform .15s, box-shadow .2s;
+}
+.tile span small { display: block; font-weight: 400; font-size: .88rem; color: var(--c-ink-soft); margin-top: .15rem; }
+.tile:hover span { border-color: var(--c-accent); }
+.tile input:focus-visible + span { box-shadow: 0 0 0 3px rgba(140, 110, 70, .3); }
+.tile input:checked + span { border-color: var(--c-accent); background: #f6efe5; box-shadow: inset 0 0 0 1px var(--c-accent); }
+.tile:active span { transform: scale(.98); }
+.tile.is-suggested span::after { content: "Passt zu eurer Auswahl"; position: absolute; top: -.55rem; right: .8rem; background: var(--c-accent); color: var(--c-white); font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: .15rem .5rem; border-radius: 99px; }
+.more-fields { margin: .4rem 0 1.2rem; }
+.more-fields summary { cursor: pointer; font-weight: 600; font-size: .92rem; color: var(--c-accent-dark); margin-bottom: 1rem; }
+@media (max-width: 420px) { .tiles-2 { grid-template-columns: 1fr; } }
+
+/* ---------- Danke-Seite ---------- */
+.thanks { padding-block: 3rem 5rem; text-align: center; }
+.thanks-img { width: 100%; max-height: 340px; object-fit: cover; border-radius: var(--radius); margin-bottom: 2.5rem; }
+.thanks h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: .6rem; }
+.thanks-steps { list-style: none; padding: 0; margin: 2.5rem 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; text-align: left; counter-reset: t; }
+.thanks-steps li { background: var(--c-white); border-radius: var(--radius); padding: 1.3rem; box-shadow: var(--shadow); counter-increment: t; }
+.thanks-steps li::before { content: counter(t); display: block; font-family: var(--f-serif); font-size: 1.6rem; color: var(--c-accent); margin-bottom: .3rem; }
+.thanks-steps strong { display: block; margin-bottom: .2rem; }
+.thanks-actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 1.5rem; }
+@media (max-width: 700px) { .thanks-steps { grid-template-columns: 1fr; } }
+.wizard [hidden] { display: none !important; }
